@@ -34,6 +34,24 @@ The repository contains 14 dense technical directories. If you are not sure wher
 
 ---
 
+## Blog
+
+Long-form engineering notes live in `content/blog/` and are published at `/blog`. Posts are sorted newest-first, support tags and per-tag pages, and are included in the sitemap, prerendered HTML, and the RSS feed at `/rss.xml`.
+
+To add a post, copy `content/blog/_template.md` to `content/blog/YYYY-MM-DD-your-slug.md` and fill in the frontmatter (`title`, `description`, `date`, `author`, `tags`, and optionally `image`). Add `run` after a `js` or `sql` fence to embed an interactive code runner. Blog posts also get automatic internal links from the curated map in `src/lib/internal-links.js`; run `npm run check:links` after adding a term. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+## SEO and Crawlability
+
+`npm run build` prerenders every route to static HTML, generates `sitemap.xml` and `rss.xml`, writes `robots.txt`, and then runs `npm run check:seo`. That check fails the build if a sitemap URL has no prerendered HTML, a canonical is wrong, a cover image is missing, or the SPA catch-all redirect is still present.
+
+Deploy to a custom domain by setting the site origin at build time:
+
+```bash
+VITE_SITE_URL=https://your-domain.com SITE_URL=https://your-domain.com npm run build
+```
+
+This updates canonicals, Open Graph URLs, the sitemap, and `robots.txt` together. Unknown URLs return the static `404.html` with a real `404` status, so crawlers do not treat them as duplicate home pages. Submit `https://your-domain.com/sitemap.xml` in Google Search Console after deploying the current build.
+
 ## Getting Started
 
 To explore the content locally and view the interactive Mermaid.js diagrams:
