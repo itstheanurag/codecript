@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="An editorial diagram of the JavaScript event loop as a circular scheduler, with a call stack, a task queue, and a microtask tray.">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d9cdb8" stroke-width="1" opacity=".32"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1917"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fbf8f2"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect x="30" y="30" width="1540" height="840" fill="none" stroke="#e2d6c2" stroke-width="2"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#6e5e4b">
+    <text x="64" y="78" font-size="17" letter-spacing="4">CODECRIPT / ENGINEERING NOTES</text>
+    <text x="1536" y="78" font-size="17" letter-spacing="3" text-anchor="end">FIG. 02 — SCHEDULING</text>
+    <text x="64" y="850" font-size="15" letter-spacing="3">THE EVENT LOOP IS A SCHEDULER, NOT A QUEUE</text>
+    <text x="1536" y="850" font-size="15" letter-spacing="3" text-anchor="end">TASKS · MICROTASKS · RENDER</text>
+  </g>
+
+  <!-- call stack -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="90" y="250" width="284" height="392" rx="18" fill="#f4eedf"/>
+    <g fill="#fdfcfa">
+      <rect x="118" y="300" width="228" height="52" rx="6"/>
+      <rect x="118" y="364" width="228" height="52" rx="6"/>
+      <rect x="118" y="428" width="228" height="52" rx="6"/>
+      <rect x="118" y="492" width="228" height="52" rx="6"/>
+    </g>
+    <g stroke="#b7a68c" stroke-width="1.8">
+      <path d="M 140 326 L 244 326 M 140 390 L 272 390 M 140 454 L 232 454 M 140 518 L 262 518"/>
+    </g>
+    <text x="232" y="228" text-anchor="middle" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="3">CALL STACK</text>
+    <path d="M 300 592 L 300 640" stroke-dasharray="4 6" opacity=".5"/>
+  </g>
+
+  <!-- loop track -->
+  <g>
+    <circle cx="800" cy="470" r="238" fill="none" stroke="#1c1917" stroke-width="3"/>
+    <circle cx="800" cy="470" r="212" fill="none" stroke="#d6c5ab" stroke-width="1.5" stroke-dasharray="4 8"/>
+    <circle cx="800" cy="470" r="96" fill="#f4eedf" stroke="#1c1917" stroke-width="2.5"/>
+    <!-- clock hands -->
+    <path d="M 800 470 L 800 408 M 800 470 L 846 494" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="800" cy="470" r="6" fill="#a84320"/>
+
+    <!-- nodes on the loop -->
+    <g fill="#fbf8f2" stroke="#1c1917" stroke-width="2.5">
+      <circle cx="800" cy="232" r="17" fill="#a84320"/>
+      <circle cx="969" cy="302" r="13"/>
+      <circle cx="1038" cy="470" r="13"/>
+      <circle cx="969" cy="638" r="13"/>
+      <circle cx="800" cy="708" r="13"/>
+      <circle cx="631" cy="638" r="13"/>
+      <circle cx="562" cy="470" r="13"/>
+      <circle cx="631" cy="302" r="13"/>
+    </g>
+    <!-- direction arrow along track -->
+    <path d="M 1030 388 A 238 238 0 0 1 1038 470" fill="none" stroke="#1c1917" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="800" y="206" text-anchor="middle" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">TASK</text>
+    <text x="800" y="614" text-anchor="middle" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">ONE TURN</text>
+  </g>
+
+  <!-- task queue -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="1226" y="250" width="284" height="392" rx="18" fill="#f4eedf"/>
+    <g fill="#fdfcfa">
+      <rect x="1254" y="300" width="228" height="52" rx="6"/>
+      <rect x="1254" y="364" width="228" height="52" rx="6"/>
+      <rect x="1254" y="428" width="228" height="52" rx="6"/>
+      <rect x="1254" y="492" width="228" height="52" rx="6"/>
+    </g>
+    <g stroke="#b7a68c" stroke-width="1.8">
+      <path d="M 1276 326 L 1380 326 M 1276 390 L 1408 390 M 1276 454 L 1368 454 M 1276 518 L 1398 518"/>
+    </g>
+    <text x="1368" y="228" text-anchor="middle" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="3">TASK QUEUE</text>
+  </g>
+
+  <!-- flow arrows -->
+  <g stroke="#1c1917" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M 374 470 C 430 470 470 470 514 470"/>
+    <path d="M 1226 470 C 1186 470 1142 470 1094 470"/>
+    <path d="M 800 742 L 800 778"/>
+  </g>
+
+  <!-- microtask tray -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="602" y="778" width="396" height="48" rx="10" fill="#f4eedf"/>
+    <g fill="#a84320" stroke="none">
+      <rect x="624" y="798" width="34" height="8" rx="4" opacity=".8"/>
+      <rect x="670" y="798" width="34" height="8" rx="4" opacity=".6"/>
+      <rect x="716" y="798" width="34" height="8" rx="4" opacity=".4"/>
+    </g>
+    <text x="1022" y="808" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">MICROTASKS</text>
+  </g>
+
+  <!-- stack annotation -->
+  <g stroke="#a84320" stroke-width="2" fill="none">
+    <path d="M 410 300 C 470 300 500 300 540 300" stroke-dasharray="4 6"/>
+  </g>
+  <text x="438" y="286" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">RUN TO COMPLETION</text>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>

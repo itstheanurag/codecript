@@ -7,6 +7,7 @@ import CodeBlock from "./CodeBlock";
 import CodeTabs from "./CodeTabs";
 import Mermaid from "./Mermaid";
 import RunnableSql from "./RunnableSql";
+import RunnableJs from "./RunnableJs";
 import {
   Info,
   Lightbulb,
@@ -172,13 +173,20 @@ const MarkdownRenderer = ({ content }: MarkdownRendererProps) => {
         continue;
       }
 
-      // ```sql run -> an interactive block with a Run button.
-      if (fence.meta.split(/\s+/).includes("run")) {
-        newLines.push("```sql-playground");
+      // ```sql run / ```js run -> an interactive block with a Run button.
+      const RUNNABLE_LANGUAGES = new Set(["sql", "js", "javascript"]);
+      const isRunnableLanguage = RUNNABLE_LANGUAGES.has(
+        fence.language.toLowerCase(),
+      );
+      if (
+        fence.meta.split(/\s+/).includes("run") &&
+        isRunnableLanguage
+      ) {
+        newLines.push("```code-runner");
         newLines.push(
           JSON.stringify({
             code: fence.code.trim(),
-            language: fence.language || "sql",
+            language: fence.language,
           }),
         );
         newLines.push("```");
@@ -297,18 +305,27 @@ const MarkdownRenderer = ({ content }: MarkdownRendererProps) => {
               }
             }
 
-            const isPlayground = className?.includes("language-sql-playground");
-            if (isPlayground) {
+            const isRunner =
+              className?.includes("language-code-runner") ||
+              className?.includes("language-sql-playground");
+            if (isRunner) {
               try {
                 const block = JSON.parse(String(children)) as {
                   code: string;
-                  language: string;
+                  language?: string;
                 };
+                const runnerLanguage = (block.language ?? "sql").toLowerCase();
+                if (runnerLanguage === "sql") {
+                  return <RunnableSql code={block.code} language="sql" />;
+                }
                 return (
-                  <RunnableSql code={block.code} language={block.language} />
+                  <RunnableJs
+                    code={block.code}
+                    language={runnerLanguage === "js" ? "javascript" : runnerLanguage}
+                  />
                 );
               } catch (err) {
-                console.error("Failed to parse runnable sql block", err);
+                console.error("Failed to parse runnable code block", err);
                 return null;
               }
             }

@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="An editorial taxonomy diagram with a central server rack connected to nodes for web, application, DNS, TURN, mail, database, file, cache, and game servers.">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d9cdb8" stroke-width="1" opacity=".32"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#6e5e4b" flood-opacity=".1"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fbf8f2"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect x="30" y="30" width="1540" height="840" fill="none" stroke="#e2d6c2" stroke-width="2"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#6e5e4b">
+    <text x="64" y="78" font-size="17" letter-spacing="4">CODECRIPT / ENGINEERING NOTES</text>
+    <text x="1536" y="78" font-size="17" letter-spacing="3" text-anchor="end">FIG. 07 — SERVERS</text>
+    <text x="64" y="850" font-size="15" letter-spacing="3">A SERVER IS A ROLE, NOT A BOX</text>
+    <text x="1536" y="850" font-size="15" letter-spacing="3" text-anchor="end">WEB · DNS · TURN · MAIL · DB</text>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="#b7a68c" stroke-width="2" fill="none" stroke-dasharray="5 7">
+    <path d="M 700 380 C 600 380 510 300 430 255"/>
+    <path d="M 760 320 C 700 260 640 230 590 220"/>
+    <path d="M 900 320 C 990 250 1030 230 1090 220"/>
+    <path d="M 900 420 C 1040 420 1120 400 1210 400"/>
+    <path d="M 700 470 C 590 470 520 470 440 470"/>
+    <path d="M 900 520 C 1030 520 1120 590 1210 620"/>
+    <path d="M 700 590 C 600 610 520 660 440 690"/>
+    <path d="M 760 660 C 740 700 710 730 680 760"/>
+    <path d="M 860 660 C 900 700 940 730 990 760"/>
+  </g>
+
+  <!-- accent path to TURN -->
+  <path d="M 900 400 C 1010 400 1090 386 1170 386" fill="none" stroke="#a84320" stroke-width="3.5" stroke-dasharray="8 7"/>
+
+  <!-- central server rack -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="724,300 872,300 912,332 764,332" fill="#e8decb" filter="url(#soft)"/>
+    <polygon points="872,300 912,332 912,620 872,588" fill="#ded0b8"/>
+    <rect x="724" y="300" width="148" height="288" rx="8" fill="#f4eedf" filter="url(#soft)"/>
+    <path d="M 724 372 L 872 372 M 724 444 L 872 444 M 724 516 L 872 516 M 724 588 L 872 588" stroke-width="2"/>
+    <g stroke="#b7a68c" stroke-width="1.7">
+      <path d="M 744 332 L 830 332 M 744 352 L 802 352"/>
+      <path d="M 744 404 L 830 404 M 744 424 L 802 424"/>
+      <path d="M 744 476 L 830 476 M 744 496 L 802 496"/>
+      <path d="M 744 548 L 830 548 M 744 568 L 802 568"/>
+    </g>
+    <g fill="#a84320" stroke="none">
+      <circle cx="852" cy="336" r="4"/>
+      <circle cx="852" cy="408" r="4"/>
+      <circle cx="852" cy="480" r="4"/>
+      <circle cx="852" cy="552" r="4"/>
+    </g>
+    <path d="M 724 618 L 872 618" stroke-width="3"/>
+    <path d="M 724 640 L 872 640" stroke="#b7a68c" stroke-width="2"/>
+  </g>
+
+  <!-- node helper style: rounded card -->
+  <!-- WEB -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="150" y="190" width="250" height="112" rx="14" fill="#fbf8f2"/>
+    <rect x="172" y="210" width="52" height="44" rx="5" fill="#f4eedf"/>
+    <path d="M 172 222 L 224 222" stroke-width="2"/>
+    <circle cx="181" cy="216" r="2.5" fill="#a84320" stroke="none"/>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 240 218 L 372 218 M 240 238 L 340 238"/>
+    </g>
+    <text x="172" y="280" fill="#1c1917" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="3">WEB</text>
+    <text x="372" y="280" text-anchor="end" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">HTTP · TLS</text>
+  </g>
+
+  <!-- APP -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="520" y="120" width="220" height="104" rx="14" fill="#fbf8f2"/>
+    <circle cx="560" cy="164" r="17" fill="#f4eedf"/>
+    <circle cx="560" cy="164" r="7" fill="none"/>
+    <path d="M 560 147 L 560 140 M 560 181 L 560 188 M 543 164 L 536 164 M 577 164 L 584 164" stroke-width="2"/>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 598 152 L 708 152 M 598 174 L 676 174"/>
+    </g>
+    <text x="598" y="204" fill="#1c1917" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="17" letter-spacing="3">APP</text>
+    <text x="708" y="204" text-anchor="end" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">PROCESS</text>
+  </g>
+
+  <!-- DNS -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="1090" y="150" width="270" height="120" rx="14" fill="#fbf8f2"/>
+    <circle cx="1130" cy="198" r="18" fill="#f4eedf"/>
+    <path d="M 1112 198 L 1148 198 M 1130 180 C 1118 190 1118 206 1130 216 M 1130 180 C 1142 190 1142 206 1130 216" stroke-width="1.8"/>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 1168 186 L 1328 186 M 1168 208 L 1296 208"/>
+    </g>
+    <text x="1168" y="248" fill="#1c1917" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="3">DNS</text>
+    <text x="1328" y="248" text-anchor="end" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">NAME SERVER</text>
+  </g>
+
+  <!-- TURN -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="1210" y="330" width="270" height="120" rx="14" fill="#fbf8f2"/>
+    <rect x="1210" y="330" width="270" height="120" rx="14" fill="#a84320" opacity=".08"/>
+    <g stroke="#a84320" stroke-width="2.5" fill="none">
+      <path d="M 1242 380 C 1270 350 1300 350 1328 380" marker-end="url(#a)"/>
+      <path d="M 1328 404 C 1300 434 1270 434 1242 404" marker-end="url(#b)"/>
+    </g>
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a84320"/></marker>
+      <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a84320"/></marker>
+    </defs>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 1350 374 L 1448 374 M 1350 396 L 1420 396"/>
+    </g>
+    <text x="1240" y="430" fill="#a84320" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="3">TURN</text>
+    <text x="1448" y="430" text-anchor="end" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">RELAY</text>
+  </g>
+
+  <!-- MAIL -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="150" y="410" width="260" height="112" rx="14" fill="#fbf8f2"/>
+    <rect x="174" y="432" width="50" height="36" rx="4" fill="#f4eedf"/>
+    <path d="M 174 432 L 199 452 L 224 432" stroke-width="1.8" fill="none"/>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 242 440 L 386 440 M 242 460 L 352 460"/>
+    </g>
+    <text x="174" y="500" fill="#1c1917" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="3">MAIL</text>
+    <text x="386" y="500" text-anchor="end" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">SMTP · IMAP</text>
+  </g>
+
+  <!-- DB -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="1210" y="570" width="270" height="120" rx="14" fill="#fbf8f2"/>
+    <ellipse cx="1250" cy="606" rx="24" ry="9" fill="#f4eedf"/>
+    <path d="M 1226 606 L 1226 646 C 1226 654 1237 660 1250 660 C 1263 660 1274 654 1274 646 L 1274 606" fill="#f4eedf"/>
+    <path d="M 1226 624 C 1226 632 1237 638 1250 638 C 1263 638 1274 632 1274 624" fill="none" stroke-width="1.8"/>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 1296 600 L 1448 600 M 1296 622 L 1420 622"/>
+    </g>
+    <text x="1296" y="668" fill="#1c1917" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="3">DB</text>
+    <text x="1448" y="668" text-anchor="end" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">STATE</text>
+  </g>
+
+  <!-- FILE -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="150" y="650" width="260" height="110" rx="14" fill="#fbf8f2"/>
+    <path d="M 174 678 L 200 678 L 208 688 L 238 688 L 238 716 L 174 716 Z" fill="#f4eedf"/>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 256 686 L 386 686 M 256 706 L 352 706"/>
+    </g>
+    <text x="174" y="738" fill="#1c1917" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="3">FILE</text>
+    <text x="386" y="738" text-anchor="end" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">NFS · S3</text>
+  </g>
+
+  <!-- CACHE -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="520" y="720" width="240" height="100" rx="14" fill="#fbf8f2"/>
+    <path d="M 552 792 L 574 752 L 590 774 L 610 738 L 632 792" fill="none" stroke-width="2.5"/>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 648 760 L 730 760 M 648 780 L 702 780"/>
+    </g>
+    <text x="648" y="808" fill="#1c1917" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="17" letter-spacing="3">CACHE</text>
+  </g>
+
+  <!-- GAME -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="880" y="720" width="240" height="100" rx="14" fill="#fbf8f2"/>
+    <rect x="906" y="748" width="46" height="30" rx="10" fill="#f4eedf"/>
+    <circle cx="920" cy="763" r="2.5" fill="#a84320" stroke="none"/>
+    <circle cx="938" cy="763" r="2.5" fill="#a84320" stroke="none"/>
+    <g stroke="#b7a68c" stroke-width="1.6">
+      <path d="M 970 760 L 1090 760 M 970 780 L 1060 780"/>
+    </g>
+    <text x="970" y="808" fill="#1c1917" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="17" letter-spacing="3">GAME</text>
+  </g>
+
+  <!-- legend -->
+  <g font-family="ui-monospace, Menlo, monospace" fill="#877e74">
+    <text x="1130" y="736" font-size="12" letter-spacing="2">SAME RACK,</text>
+    <text x="1130" y="756" font-size="12" letter-spacing="2">DIFFERENT FAILURE MODES</text>
+  </g>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>

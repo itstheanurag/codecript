@@ -5,13 +5,16 @@ import {
   Code2,
   Cpu,
   Globe2,
+  PenLine,
   ShieldCheck,
   Sparkles,
   Star,
 } from "lucide-react";
 import Hero from "../components/Hero";
 import SEO from "../components/SEO";
+import BlogPostCard from "../components/BlogPostCard";
 import { getDocSections } from "../lib/content";
+import { getBlogPosts } from "../lib/blog";
 import { buildWebsiteJsonLd } from "../lib/seo";
 import { SITE_DESCRIPTION } from "../lib/site";
 
@@ -87,6 +90,7 @@ const READING_TRACKS = [
 
 const HomePage = () => {
   const sections = getDocSections();
+  const blogPosts = getBlogPosts().slice(0, 3);
 
   return (
     <>
@@ -245,6 +249,39 @@ const HomePage = () => {
           })}
         </div>
       </section>
+
+      {/* Latest from the blog */}
+      {blogPosts.length > 0 && (
+        <section className="px-6 py-14 max-w-5xl mx-auto border-b border-paper-300">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <div className="flex items-center gap-2 text-accent font-bold text-xs uppercase tracking-widest mb-1.5 font-sans">
+                <PenLine size={14} />
+                <span>From the Blog</span>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold font-sans text-ink tracking-tight">
+                Latest Engineering Notes
+              </h2>
+            </div>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-secondary hover:text-accent transition-colors font-sans group"
+            >
+              View all posts
+              <ArrowRight
+                size={15}
+                className="group-hover:translate-x-0.5 transition-transform"
+              />
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            {blogPosts.map((post) => (
+              <BlogPostCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Reading Philosophy Manifesto */}
       <section className="px-6 py-12 max-w-4xl mx-auto my-4">

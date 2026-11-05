@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="An editorial diagram of MVCC: overlapping transaction snapshots on a timeline while an old row version is swept away by vacuum.">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d9cdb8" stroke-width="1" opacity=".32"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1917"/>
+    </marker>
+    <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a84320"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fbf8f2"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect x="30" y="30" width="1540" height="840" fill="none" stroke="#e2d6c2" stroke-width="2"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#6e5e4b">
+    <text x="64" y="78" font-size="17" letter-spacing="4">CODECRIPT / ENGINEERING NOTES</text>
+    <text x="1536" y="78" font-size="17" letter-spacing="3" text-anchor="end">FIG. 05 — MVCC</text>
+    <text x="64" y="850" font-size="15" letter-spacing="3">MVCC IS A TIME MACHINE WITH A CLEANUP PROBLEM</text>
+    <text x="1536" y="850" font-size="15" letter-spacing="3" text-anchor="end">SNAPSHOT · VERSION · VACUUM</text>
+  </g>
+
+  <!-- clock -->
+  <g stroke="#1c1917" stroke-width="2.5" fill="none">
+    <circle cx="190" cy="450" r="84" fill="#f4eedf"/>
+    <circle cx="190" cy="450" r="64" stroke="#b7a68c" stroke-width="1.5" stroke-dasharray="3 6"/>
+    <path d="M 190 450 L 190 398 M 190 450 L 228 472" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="190" cy="450" r="5" fill="#a84320" stroke="none"/>
+  </g>
+  <text x="190" y="572" text-anchor="middle" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">NOW</text>
+
+  <!-- snapshot windows -->
+  <g fill="#e8decb" opacity=".38">
+    <rect x="392" y="214" width="250" height="430" rx="10"/>
+    <rect x="692" y="214" width="250" height="430" rx="10"/>
+    <rect x="992" y="214" width="250" height="430" rx="10"/>
+  </g>
+  <g stroke="#d6c5ab" stroke-width="1.5" stroke-dasharray="4 6">
+    <path d="M 392 690 L 392 206 M 642 690 L 642 206 M 692 690 L 692 206 M 942 690 L 942 206 M 992 690 L 992 206 M 1242 690 L 1242 206"/>
+  </g>
+  <g fill="#877e74" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2">
+    <text x="517" y="202" text-anchor="middle">SNAPSHOT A</text>
+    <text x="817" y="202" text-anchor="middle">SNAPSHOT B</text>
+    <text x="1117" y="202" text-anchor="middle">SNAPSHOT C</text>
+  </g>
+
+  <!-- transaction lanes -->
+  <g stroke="#1c1917" stroke-width="2" fill="none">
+    <path d="M 330 300 L 1300 300" marker-end="url(#arrow)"/>
+    <path d="M 330 450 L 1300 450" marker-end="url(#arrow)"/>
+    <path d="M 330 600 L 1300 600" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="2">
+    <text x="322" y="282" text-anchor="end">T1</text>
+    <text x="322" y="432" text-anchor="end">T2</text>
+    <text x="322" y="582" text-anchor="end">T3</text>
+  </g>
+
+  <!-- version cards -->
+  <g stroke="#1c1917" stroke-width="2" stroke-linejoin="round" fill="#fbf8f2">
+    <rect x="430" y="266" width="86" height="68" rx="7"/>
+    <rect x="556" y="266" width="86" height="68" rx="7"/>
+    <rect x="682" y="266" width="86" height="68" rx="7"/>
+    <rect x="808" y="266" width="86" height="68" rx="7"/>
+
+    <rect x="468" y="416" width="86" height="68" rx="7"/>
+    <rect x="594" y="416" width="86" height="68" rx="7"/>
+    <rect x="746" y="416" width="86" height="68" rx="7"/>
+    <rect x="898" y="416" width="86" height="68" rx="7"/>
+
+    <rect x="402" y="566" width="86" height="68" rx="7"/>
+    <rect x="528" y="566" width="86" height="68" rx="7"/>
+    <rect x="654" y="566" width="86" height="68" rx="7"/>
+    <rect x="806" y="566" width="86" height="68" rx="7"/>
+  </g>
+  <g stroke="#b7a68c" stroke-width="1.6">
+    <path d="M 446 290 L 500 290 M 446 308 L 486 308 M 572 290 L 626 290 M 698 290 L 752 290 M 824 290 L 878 290"/>
+    <path d="M 484 440 L 538 440 M 610 440 L 664 440 M 762 440 L 816 440 M 914 440 L 968 440"/>
+    <path d="M 418 590 L 472 590 M 544 590 L 598 590 M 670 590 L 724 590 M 822 590 L 876 590"/>
+  </g>
+
+  <!-- old version being purged -->
+  <rect x="402" y="566" width="86" height="68" rx="7" fill="#a84320" opacity=".16" stroke="#a84320" stroke-width="3"/>
+  <text x="445" y="656" text-anchor="middle" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="1">DEAD</text>
+
+  <!-- broom -->
+  <g transform="rotate(18 1320 700)">
+    <path d="M 1180 700 L 1340 700" stroke="#1c1917" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 1338 680 L 1338 720 L 1428 744 L 1428 656 Z" fill="#e8decb" stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round"/>
+    <g stroke="#968166" stroke-width="1.5">
+      <path d="M 1344 690 L 1416 678 M 1344 704 L 1420 704 M 1344 718 L 1416 730"/>
+    </g>
+  </g>
+  <text x="1290" y="790" text-anchor="middle" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="3">VACUUM</text>
+
+  <!-- purge path -->
+  <path d="M 494 600 C 700 630 900 660 1100 690" fill="none" stroke="#a84320" stroke-width="3.5" stroke-dasharray="8 8" marker-end="url(#arrowRust)"/>
+
+  <!-- long transaction warning -->
+  <g stroke="#a84320" stroke-width="2" fill="none">
+    <path d="M 440 744 L 440 716" marker-end="url(#arrowRust)"/>
+  </g>
+  <text x="460" y="756" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2">long transaction holds the horizon</text>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>

@@ -36,6 +36,10 @@ const Footer = () => {
               Curriculum
             </Link>
             <span className="text-paper-400">•</span>
+            <Link to="/blog" className="hover:text-ink transition-colors">
+              Blog
+            </Link>
+            <span className="text-paper-400">•</span>
             <a
               href={GITHUB_ISSUES_URL}
               className="hover:text-ink transition-colors"

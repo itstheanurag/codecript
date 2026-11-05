@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="An editorial diagram of the HTTP caching chain from browser to proxy to CDN to origin, with a cache shelf, a freshness clock, and a revalidation loop.">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d9cdb8" stroke-width="1" opacity=".32"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1917"/>
+    </marker>
+    <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a84320"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fbf8f2"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect x="30" y="30" width="1540" height="840" fill="none" stroke="#e2d6c2" stroke-width="2"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#6e5e4b">
+    <text x="64" y="78" font-size="17" letter-spacing="4">CODECRIPT / ENGINEERING NOTES</text>
+    <text x="1536" y="78" font-size="17" letter-spacing="3" text-anchor="end">FIG. 06 — CACHING</text>
+    <text x="64" y="850" font-size="15" letter-spacing="3">HTTP CACHING IS A CORRECTNESS PROBLEM</text>
+    <text x="1536" y="850" font-size="15" letter-spacing="3" text-anchor="end">FRESHNESS · VALIDATION · VARY</text>
+  </g>
+
+  <!-- chain line -->
+  <g stroke="#1c1917" stroke-width="2.5" fill="none">
+    <path d="M 292 300 L 480 300" marker-end="url(#arrow)"/>
+    <path d="M 720 300 L 908 300" marker-end="url(#arrow)"/>
+    <path d="M 1148 300 L 1336 300" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- browser -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="100" y="220" width="192" height="152" rx="12" fill="#f4eedf"/>
+    <path d="M 100 258 L 292 258" stroke-width="2"/>
+    <circle cx="122" cy="239" r="5" fill="#a84320" stroke="none"/>
+    <circle cx="140" cy="239" r="5" fill="#d6c5ab" stroke="none"/>
+    <g stroke="#b7a68c" stroke-width="1.8">
+      <path d="M 124 292 L 264 292 M 124 316 L 236 316 M 124 340 L 252 340"/>
+    </g>
+    <text x="196" y="404" text-anchor="middle" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">BROWSER</text>
+    <text x="196" y="426" text-anchor="middle" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">private cache</text>
+  </g>
+
+  <!-- proxy -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="500" y="228" width="200" height="146" rx="12" fill="#f4eedf"/>
+    <path d="M 524 262 L 676 262 M 524 286 L 640 286" stroke="#b7a68c" stroke-width="1.8"/>
+    <rect x="524" y="314" width="152" height="34" rx="6" fill="#e8decb"/>
+    <text x="600" y="404" text-anchor="middle" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">PROXY</text>
+    <text x="600" y="426" text-anchor="middle" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">shared cache</text>
+  </g>
+
+  <!-- CDN cloud -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M 960 292 C 940 274 948 244 974 236 C 986 210 1028 204 1050 224 C 1074 214 1108 228 1110 252 C 1138 256 1148 286 1130 304 C 1142 330 1110 352 1082 342 C 1062 362 1026 356 1014 334 C 984 340 958 322 960 292 Z" fill="#f4eedf"/>
+    <path d="M 1002 278 L 1084 278 M 1002 298 L 1060 298" stroke="#b7a68c" stroke-width="1.8"/>
+    <text x="1048" y="404" text-anchor="middle" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">CDN</text>
+    <text x="1048" y="426" text-anchor="middle" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">shared cache</text>
+  </g>
+
+  <!-- origin -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="1356" y="220" width="152" height="154" rx="10" fill="#f4eedf"/>
+    <g stroke="#b7a68c" stroke-width="1.8">
+      <path d="M 1378 252 L 1486 252 M 1378 272 L 1456 272 M 1378 292 L 1476 292 M 1378 312 L 1450 312 M 1378 332 L 1470 332"/>
+    </g>
+    <circle cx="1484" cy="232" r="4" fill="#a84320" stroke="none"/>
+    <text x="1432" y="404" text-anchor="middle" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">ORIGIN</text>
+    <text x="1432" y="426" text-anchor="middle" fill="#877e74" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2">truth</text>
+  </g>
+
+  <!-- cache shelf -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M 460 604 L 1220 604" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 500 604 L 500 646 M 1180 604 L 1180 646" stroke-width="2" opacity=".5"/>
+    <g fill="#fbf8f2">
+      <rect x="520" y="530" width="130" height="74" rx="7"/>
+      <rect x="676" y="530" width="130" height="74" rx="7"/>
+      <rect x="832" y="530" width="130" height="74" rx="7"/>
+      <rect x="988" y="530" width="130" height="74" rx="7"/>
+    </g>
+    <g stroke="#b7a68c" stroke-width="1.7">
+      <path d="M 540 556 L 630 556 M 540 576 L 606 576"/>
+      <path d="M 696 556 L 786 556 M 696 576 L 762 576"/>
+      <path d="M 852 556 L 942 556 M 852 576 L 918 576"/>
+      <path d="M 1008 556 L 1098 556 M 1008 576 L 1074 576"/>
+    </g>
+    <rect x="676" y="530" width="130" height="74" rx="7" fill="#a84320" opacity=".12"/>
+    <text x="741" y="660" text-anchor="middle" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">CACHE STORE</text>
+  </g>
+
+  <!-- highlighted card tag -->
+  <g stroke="#a84320" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M 672 512 L 810 512 L 828 530 L 810 548 L 672 548 Z" fill="#fbf8f2"/>
+    <text x="700" y="536" fill="#a84320" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="2">ETag</text>
+  </g>
+
+  <!-- freshness clock -->
+  <g stroke="#1c1917" stroke-width="2.5" fill="none">
+    <circle cx="1180" cy="470" r="40" fill="#f4eedf"/>
+    <path d="M 1180 470 L 1180 446 M 1180 470 L 1196 480" stroke-linecap="round"/>
+    <path d="M 1148 434 C 1162 416 1198 416 1212 434" stroke="#a84320" stroke-width="3"/>
+  </g>
+  <text x="1180" y="414" text-anchor="middle" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2">max-age</text>
+
+  <!-- revalidation loop -->
+  <path d="M 806 604 C 806 740 1320 760 1404 420" fill="none" stroke="#a84320" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#arrowRust)"/>
+  <g transform="translate(1050 718)">
+    <rect x="0" y="0" width="112" height="44" rx="8" fill="#fbf8f2" stroke="#a84320" stroke-width="2.5"/>
+    <text x="56" y="29" text-anchor="middle" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="1">304</text>
+  </g>
+  <text x="1214" y="746" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2">revalidate</text>
+
+  <!-- vary note -->
+  <g stroke="#6e5e4b" stroke-width="1.6" fill="none" stroke-dasharray="4 6">
+    <path d="M 500 492 C 560 460 620 460 664 500"/>
+  </g>
+  <text x="462" y="478" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2">Vary: Accept-Encoding</text>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>

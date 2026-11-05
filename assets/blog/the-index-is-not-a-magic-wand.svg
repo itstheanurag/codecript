@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="An isometric illustration of a database heap below a B-tree index, with one search path highlighted in rust red.">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d9cdb8" stroke-width="1" opacity=".32"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#6e5e4b" flood-opacity=".12"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fbf8f2"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect x="30" y="30" width="1540" height="840" fill="none" stroke="#e2d6c2" stroke-width="2"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#6e5e4b">
+    <text x="64" y="78" font-size="17" letter-spacing="4">CODECRIPT / ENGINEERING NOTES</text>
+    <text x="1536" y="78" font-size="17" letter-spacing="3" text-anchor="end">FIG. 01 — INDEXING</text>
+    <text x="64" y="850" font-size="15" letter-spacing="3">THE INDEX IS NOT A MAGIC WAND</text>
+    <text x="1536" y="850" font-size="15" letter-spacing="3" text-anchor="end">POSTGRES · B-TREE · PLANNER</text>
+  </g>
+
+  <!-- heap of table pages -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#f4eedf" filter="url(#soft)">
+      <polygon points="170,560 420,492 670,560 420,628"/>
+      <polygon points="170,560 170,610 420,678 420,628" fill="#e8decb"/>
+      <polygon points="670,560 670,610 420,678 420,628" fill="#ded0b8"/>
+    </g>
+    <g fill="#f4eedf" filter="url(#soft)">
+      <polygon points="170,640 420,572 670,640 420,708"/>
+      <polygon points="170,640 170,690 420,758 420,708" fill="#e8decb"/>
+      <polygon points="670,640 670,690 420,758 420,708" fill="#ded0b8"/>
+    </g>
+    <g fill="#f4eedf" filter="url(#soft)">
+      <polygon points="170,720 420,652 670,720 420,788"/>
+      <polygon points="170,720 170,752 420,820 420,788" fill="#e8decb"/>
+      <polygon points="670,720 670,752 420,820 420,788" fill="#ded0b8"/>
+    </g>
+    <!-- page rows -->
+    <g stroke="#b7a68c" stroke-width="1.6" opacity=".9">
+      <path d="M238 568 L 400 522 M 292 584 L 454 538 M 346 600 L 508 554 M 238 648 L 400 602 M 292 664 L 454 618 M 346 680 L 508 634"/>
+    </g>
+    <text x="204" y="790" fill="#6e5e4b" stroke="none" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="3">HEAP · PAGE 042</text>
+  </g>
+
+  <!-- B-tree -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 900 300 L 770 420 L 690 550 M 770 420 L 830 550" fill="none" opacity=".55"/>
+    <path d="M 900 300 L 1040 420 L 970 550 M 1040 420 L 1110 550" fill="none" opacity=".55"/>
+    <!-- highlighted path -->
+    <path d="M 900 300 L 1040 420 L 1110 550" fill="none" stroke="#a84320" stroke-width="5"/>
+
+    <!-- root -->
+    <rect x="828" y="238" width="144" height="74" rx="14" fill="#f4eedf" filter="url(#soft)"/>
+    <path d="M 860 262 L 940 262 M 860 284 L 918 284" stroke="#b7a68c" stroke-width="2"/>
+    <!-- branch -->
+    <rect x="702" y="384" width="130" height="66" rx="12" fill="#f4eedf"/>
+    <path d="M 728 408 L 806 408 M 728 428 L 776 428" stroke="#b7a68c" stroke-width="2"/>
+    <rect x="982" y="384" width="130" height="66" rx="12" fill="#f4eedf"/>
+    <path d="M 1008 408 L 1086 408 M 1008 428 L 1056 428" stroke="#b7a68c" stroke-width="2"/>
+    <!-- leaves -->
+    <rect x="631" y="522" width="118" height="58" rx="10" fill="#f4eedf"/>
+    <rect x="771" y="522" width="118" height="58" rx="10" fill="#f4eedf"/>
+    <rect x="911" y="522" width="118" height="58" rx="10" fill="#f4eedf"/>
+    <rect x="1051" y="522" width="118" height="58" rx="10" fill="#f4eedf"/>
+    <rect x="1051" y="522" width="118" height="58" rx="10" fill="#a84320" opacity=".12"/>
+
+    <g stroke="#b7a68c" stroke-width="1.8">
+      <path d="M 655 544 L 725 544 M 655 562 L 701 562"/>
+      <path d="M 795 544 L 865 544 M 795 562 L 841 562"/>
+      <path d="M 935 544 L 1005 544 M 935 562 L 981 562"/>
+      <path d="M 1075 544 L 1145 544 M 1075 562 L 1121 562"/>
+    </g>
+
+    <g font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3" fill="#6e5e4b" stroke="none">
+      <text x="900" y="222" text-anchor="middle">ROOT</text>
+      <text x="767" y="372" text-anchor="middle">BRANCH</text>
+      <text x="1047" y="372" text-anchor="middle">BRANCH</text>
+    </g>
+  </g>
+
+  <!-- magnifier -->
+  <g>
+    <circle cx="1140" cy="604" r="76" fill="#fdfcfa" fill-opacity=".18" stroke="#1c1917" stroke-width="4"/>
+    <circle cx="1140" cy="604" r="61" fill="none" stroke="#a84320" stroke-width="2" stroke-dasharray="5 7"/>
+    <path d="M 1192 660 L 1258 748" stroke="#1c1917" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 1192 660 L 1258 748" stroke="#e8decb" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- planner annotation -->
+  <g stroke="#a84320" stroke-width="2" fill="none">
+    <path d="M 1232 780 C 1290 782 1320 770 1348 748" stroke-dasharray="4 6"/>
+    <path d="M 1336 754 L 1348 748 L 1344 762" stroke-linecap="round"/>
+  </g>
+  <text x="1360" y="742" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="2">INDEX SCAN</text>
+  <text x="1360" y="766" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="1">cost, not magic</text>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>

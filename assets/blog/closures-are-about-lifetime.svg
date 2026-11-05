@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="An editorial diagram of closures: nested function scopes with one binding kept alive by a rust-red lifeline that reaches a callback and the heap.">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d9cdb8" stroke-width="1" opacity=".32"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1917"/>
+    </marker>
+    <marker id="arrowRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a84320"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#fbf8f2"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect x="30" y="30" width="1540" height="840" fill="none" stroke="#e2d6c2" stroke-width="2"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#6e5e4b">
+    <text x="64" y="78" font-size="17" letter-spacing="4">CODECRIPT / ENGINEERING NOTES</text>
+    <text x="1536" y="78" font-size="17" letter-spacing="3" text-anchor="end">FIG. 04 — LIFETIME</text>
+    <text x="64" y="850" font-size="15" letter-spacing="3">CLOSURES ARE ABOUT LIFETIME, NOT NESTING</text>
+    <text x="1536" y="850" font-size="15" letter-spacing="3" text-anchor="end">SCOPE · BINDING · HEAP</text>
+  </g>
+
+  <!-- nested scopes -->
+  <g stroke="#1c1917" stroke-linejoin="round">
+    <rect x="140" y="220" width="820" height="480" rx="30" fill="#f4eedf" stroke-width="2.5"/>
+    <text x="172" y="256" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">OUTER FUNCTION</text>
+
+    <rect x="238" y="292" width="620" height="346" rx="24" fill="#f0e8d8" stroke-width="2.5" stroke-dasharray="7 6"/>
+    <text x="268" y="326" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">INNER FUNCTION</text>
+
+    <rect x="338" y="366" width="420" height="212" rx="18" fill="#fbf8f2" stroke-width="2.5"/>
+    <text x="366" y="398" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">BLOCK</text>
+
+    <!-- binding card -->
+    <rect x="392" y="432" width="310" height="98" rx="12" fill="#a84320" opacity=".1" stroke="none"/>
+    <rect x="392" y="432" width="310" height="98" rx="12" fill="none" stroke="#a84320" stroke-width="3"/>
+    <text x="420" y="472" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="20" letter-spacing="2">let count</text>
+    <text x="420" y="502" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="1">binding stays live</text>
+    <circle cx="672" cy="481" r="8" fill="#a84320"/>
+
+    <!-- nested body lines -->
+    <g stroke="#b7a68c" stroke-width="1.8">
+      <path d="M 238 620 L 858 620" opacity=".5"/>
+    </g>
+  </g>
+
+  <!-- lifeline out of the binding -->
+  <path d="M 680 481 C 860 481 900 300 1060 300 C 1180 300 1200 350 1230 378" fill="none" stroke="#a84320" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 680 481 C 880 481 930 560 1090 560 C 1160 560 1200 600 1230 636" fill="none" stroke="#a84320" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+
+  <!-- callback node -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="1230" y="336" width="250" height="88" rx="14" fill="#f4eedf"/>
+    <path d="M 1258 364 L 1400 364 M 1258 384 L 1370 384 M 1258 404 L 1390 404" stroke="#b7a68c" stroke-width="1.8"/>
+    <text x="1355" y="322" text-anchor="middle" fill="#a84320" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3">CALLBACK</text>
+  </g>
+
+  <!-- heap -->
+  <g stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 7">
+    <path d="M 1110 560 C 1080 520 1120 480 1170 486 C 1200 450 1270 452 1292 494 C 1350 490 1370 540 1340 566 C 1364 610 1318 648 1276 632 C 1240 668 1170 656 1162 618 C 1114 620 1090 586 1110 560 Z" fill="#f4eedf"/>
+  </g>
+  <g stroke="#1c1917" stroke-width="2" stroke-linejoin="round" fill="#fbf8f2">
+    <rect x="1154" y="536" width="56" height="40" rx="5"/>
+    <rect x="1222" y="556" width="56" height="40" rx="5"/>
+  </g>
+  <text x="1216" y="692" text-anchor="middle" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="3">HEAP</text>
+
+  <!-- reference note -->
+  <g stroke="#1c1917" stroke-width="2" fill="none">
+    <path d="M 340 750 C 480 750 560 720 660 700" marker-end="url(#arrow)"/>
+  </g>
+  <text x="390" y="782" fill="#6e5e4b" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="2">scope ends, binding does not</text>
+
+  <!-- pulse -->
+  <g stroke="#a84320" stroke-width="2" fill="none" opacity=".7">
+    <path d="M 88 460 L 108 460 L 118 438 L 132 486 L 146 460 L 166 460"/>
+  </g>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".7"/>
+</svg>
