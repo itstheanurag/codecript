@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generate-sitemap.mjs && node scripts/check-practice-questions.mjs",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/check-internal-links.mjs && node scripts/generate-rss.mjs && node scripts/generate-sitemap.mjs && node scripts/check-practice-questions.mjs && tsc -b && vite build && node scripts/prerender.mjs && node scripts/check-seo.mjs",
+    "build:client": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:questions": "node scripts/check-practice-questions.mjs"
+    "start": "vite preview",
+    "check:questions": "node scripts/check-practice-questions.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:links": "node scripts/check-internal-links.mjs"
   },
   "dependencies": {
     "@codemirror/lang-sql": "^6.10.0",
