@@ -23,6 +23,15 @@ function toRfc822(date) {
 
 const posts = getBlogPosts();
 
+// Use the newest post date rather than the wall clock. A build should not dirty
+// the working tree just because it ran a few seconds later.
+const latestPostDate = posts.reduce(
+  (latest, post) => (post.date > latest ? post.date : latest),
+  "1970-01-01",
+);
+
+const lastBuildDate = new Date(`${latestPostDate}T00:00:00Z`).toUTCString();
+
 const items = posts
   .map((post) => {
     const link = `${SITE_URL}/blog/${post.slug}`;
@@ -57,7 +66,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
       `Engineering notes from ${SITE_NAME}. ${SITE_DESCRIPTION}`,
     )}</description>
     <language>en-us</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>
