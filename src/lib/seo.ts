@@ -114,6 +114,70 @@ export function buildArticleJsonLd(options: {
   };
 }
 
+export function buildBlogPostingJsonLd(options: {
+  title: string;
+  description: string;
+  canonical: string;
+  datePublished: string;
+  author: string;
+  tags: string[];
+  image?: string | null;
+}): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: options.title,
+    description: options.description,
+    image: absoluteUrl(options.image ?? "/og-image.png"),
+    datePublished: options.datePublished,
+    dateModified: options.datePublished,
+    keywords: options.tags.join(", "),
+    author: {
+      "@type": "Person",
+      name: options.author,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": options.canonical,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/og-image.png"),
+      },
+    },
+    url: options.canonical,
+  };
+}
+
+export function buildBlogJsonLd(options: {
+  canonical: string;
+  posts: { title: string; path: string; date: string }[];
+}): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: `${SITE_NAME} Blog`,
+    description:
+      "Long-form notes on software engineering, systems, and the craft of building software.",
+    url: options.canonical,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    blogPost: options.posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: absoluteUrl(post.path),
+      datePublished: post.date,
+    })),
+  };
+}
+
 export function buildBreadcrumbJsonLd(
   crumbs: { name: string; path: string }[],
 ): object {

@@ -1,4 +1,10 @@
-export const SITE_URL = "https://codecript.pages.dev";
+// Set SITE_URL (or VITE_SITE_URL) at build time when the production host is a
+// custom domain. This keeps canonical links, the sitemap, RSS, and Open Graph
+// URLs on the same origin as the deployed site.
+const configuredSiteUrl = process.env.VITE_SITE_URL || process.env.SITE_URL;
+export const SITE_URL = (
+  configuredSiteUrl || "https://codecript.pages.dev"
+).replace(/\/+$/, "");
 export const SITE_NAME = "codecript";
 export const SITE_TITLE =
   "codecript - Learn Coding, Algorithms & System Design";

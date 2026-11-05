@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { marked } from "marked";
 import { getContentRoutes } from "./content-routes.mjs";
+import { getBlogRoutes } from "./blog-routes.mjs";
 import {
   SECTION_META,
   SITE_DESCRIPTION,
@@ -15,6 +16,47 @@ const DIST_DIR = join(process.cwd(), "dist");
 const INDEX_PATH = join(DIST_DIR, "index.html");
 
 marked.setOptions({ gfm: true });
+
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .trim();
+
+const decodeEntities = (text) =>
+  text
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, " ");
+
+/**
+ * Marked does not add heading IDs. The client renderer does, so add the same
+ * anchors to the prerendered HTML or internal links to sections break before
+ * hydration (and for crawlers).
+ */
+function renderMarkdown(markdown) {
+  const html = marked.parse(markdown, { async: false });
+  if (typeof html !== "string") return "";
+
+  const seen = new Map();
+
+  return html.replace(
+    /<h([1-4])>([\s\S]*?)<\/h\1>/g,
+    (_match, level, inner) => {
+      const plainText = decodeEntities(inner.replace(/<[^>]+>/g, "")).trim();
+      const base = slugify(plainText) || "section";
+      const count = seen.get(base) ?? 0;
+      seen.set(base, count + 1);
+      const id = count === 0 ? base : `${base}-${count + 1}`;
+      return `<h${level} id="${id}">${inner}</h${level}>`;
+    },
+  );
+}
 
 function escapeAttr(value) {
   return value
@@ -39,55 +81,76 @@ function replaceTag(html, pattern, replacement) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html;
 }
 
-function applyHead(html, { title, description, canonical, ogType, jsonLd }) {
+function applyHead(html, { title, description, canonical, ogType, ogImage, jsonLd }) {
   const escTitle = escapeHtml(title);
   const escDescription = escapeAttr(description);
   const escCanonical = escapeAttr(canonical);
+  const escImage = escapeAttr(absoluteUrl(ogImage || "/og-image.png"));
 
   let next = replaceTag(
     html,
-    /<title>[^<]*<\/title>/i,
+    /<title\b[^>]*>[\s\S]*?<\/title>/i,
     `<title data-rh="true">${escTitle}</title>`,
   );
   next = replaceTag(
     next,
-    /<meta\s+name="description"[^>]*>/i,
+    /<meta\b[^>]*\bname="description"[^>]*>/i,
     `<meta data-rh="true" name="description" content="${escDescription}" />`,
   );
   next = replaceTag(
     next,
-    /<link\s+rel="canonical"[^>]*>/i,
+    /<link\b[^>]*\brel="canonical"[^>]*>/i,
     `<link data-rh="true" rel="canonical" href="${escCanonical}" />`,
   );
   next = replaceTag(
     next,
-    /<meta\s+property="og:type"[^>]*>/i,
+    /<meta\b[^>]*\bproperty="og:type"[^>]*>/i,
     `<meta data-rh="true" property="og:type" content="${ogType}" />`,
   );
   next = replaceTag(
     next,
-    /<meta\s+property="og:title"[^>]*>/i,
+    /<meta\b[^>]*\bproperty="og:title"[^>]*>/i,
     `<meta data-rh="true" property="og:title" content="${escTitle}" />`,
   );
   next = replaceTag(
     next,
-    /<meta\s+property="og:description"[^>]*>/i,
+    /<meta\b[^>]*\bproperty="og:description"[^>]*>/i,
     `<meta data-rh="true" property="og:description" content="${escDescription}" />`,
   );
   next = replaceTag(
     next,
-    /<meta\s+property="og:url"[^>]*>/i,
+    /<meta\b[^>]*\bproperty="og:url"[^>]*>/i,
     `<meta data-rh="true" property="og:url" content="${escCanonical}" />`,
   );
   next = replaceTag(
     next,
-    /<meta\s+name="twitter:title"[^>]*>/i,
+    /<meta\b[^>]*\bname="twitter:title"[^>]*>/i,
     `<meta data-rh="true" name="twitter:title" content="${escTitle}" />`,
   );
   next = replaceTag(
     next,
-    /<meta\s+name="twitter:description"[^>]*>/i,
+    /<meta\b[^>]*\bname="twitter:description"[^>]*>/i,
     `<meta data-rh="true" name="twitter:description" content="${escDescription}" />`,
+  );
+  next = replaceTag(
+    next,
+    /<meta\b[^>]*\bproperty="og:image"[^>]*>/i,
+    `<meta data-rh="true" property="og:image" content="${escImage}" />`,
+  );
+  next = replaceTag(
+    next,
+    /<meta\b[^>]*\bname="twitter:image"[^>]*>/i,
+    `<meta data-rh="true" name="twitter:image" content="${escImage}" />`,
+  );
+  next = replaceTag(
+    next,
+    /<meta\b[^>]*\bproperty="og:image:alt"[^>]*>/i,
+    `<meta data-rh="true" property="og:image:alt" content="${escTitle}" />`,
+  );
+  next = replaceTag(
+    next,
+    /<meta\b[^>]*\bname="twitter:image:alt"[^>]*>/i,
+    `<meta data-rh="true" name="twitter:image:alt" content="${escTitle}" />`,
   );
 
   next = next.replace(
@@ -148,6 +211,7 @@ const homeLinks = [
     ([dir, meta]) =>
       `<li><a href="/${dir}">${escapeHtml(meta.title)}</a> — ${escapeHtml(meta.description)}</li>`,
   ),
+  `<li><a href="/blog">Blog</a> — long-form engineering notes, newest first.</li>`,
   `<li><a href="/playground">SQL Playground</a> — practice SQL in your browser with instant feedback.</li>`,
 ].join("");
 
@@ -221,7 +285,7 @@ for (const route of routes) {
   ];
 
   const body = route.content
-    ? marked.parse(route.content, { async: false })
+    ? renderMarkdown(route.content)
     : `<p>${escapeHtml(route.description)}</p>`;
 
   const pageHtml = applyHead(template, {
@@ -243,6 +307,148 @@ for (const route of routes) {
       </article>`,
     ),
   );
+}
+
+const blogRoutes = getBlogRoutes();
+
+function blogPostListHtml(posts) {
+  if (posts.length === 0) return "<p>No posts yet.</p>";
+  return `<ul>${posts
+    .map(
+      (post) =>
+        `<li><a href="/blog/${post.slug}">${escapeHtml(post.title)}</a> — ${escapeHtml(
+          post.description,
+        )} <small>${escapeHtml(post.date)} · ${post.readingTime} min read</small></li>`,
+    )
+    .join("")}</ul>`;
+}
+
+for (const route of blogRoutes) {
+  const canonical = absoluteUrl(route.path);
+  const description = route.description;
+
+  let title;
+  let ogType = "website";
+  let body;
+  let jsonLd;
+
+  if (route.kind === "post") {
+    const post = route.post;
+    title = pageTitle(post.title);
+    ogType = "article";
+    const tagList = post.tags
+      .map((tag) => `<li>${escapeHtml(tag)}</li>`)
+      .join("");
+    body = `<article>
+      <p>By ${escapeHtml(post.author)} · <time datetime="${post.date}">${escapeHtml(
+        post.date,
+      )}</time> · ${post.readingTime} min read</p>
+      ${tagList ? `<ul aria-label="Tags">${tagList}</ul>` : ""}
+      ${post.image ? `<img src="${escapeAttr(post.image)}" alt="Cover illustration for ${escapeAttr(post.title)}" width="1600" height="900">` : ""}
+      ${renderMarkdown(post.content)}
+    </article>`;
+    jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description,
+        image: absoluteUrl(post.image || "/og-image.png"),
+        datePublished: post.date,
+        dateModified: post.date,
+        keywords: post.tags.join(", "),
+        author: { "@type": "Person", name: post.author },
+        url: canonical,
+        mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+        publisher: {
+          "@type": "Organization",
+          name: SITE_NAME,
+          logo: {
+            "@type": "ImageObject",
+            url: absoluteUrl("/og-image.png"),
+          },
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog") },
+          { "@type": "ListItem", position: 3, name: post.title, item: canonical },
+        ],
+      },
+    ];
+  } else if (route.kind === "tag") {
+    title = pageTitle(`Posts tagged ${route.tag}`);
+    body = `<main>
+      <p><a href="/blog">Blog</a> / ${escapeHtml(route.tag)}</p>
+      <h1>Posts tagged ${escapeHtml(route.tag)}</h1>
+      <p>${route.posts.length} ${
+        route.posts.length === 1 ? "post" : "posts"
+      } filed under this topic.</p>
+      ${blogPostListHtml(route.posts)}
+    </main>`;
+    jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: `Posts tagged ${route.tag}`,
+        url: canonical,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog") },
+          { "@type": "ListItem", position: 3, name: route.tag, item: canonical },
+        ],
+      },
+    ];
+  } else {
+    title = pageTitle("Blog — Engineering Notes");
+    body = `<main>
+      <h1>The Codecript Blog</h1>
+      <p>${escapeHtml(description)}</p>
+      <p><a href="/rss.xml">RSS feed</a></p>
+      ${blogPostListHtml(route.posts)}
+    </main>`;
+    jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        name: `${SITE_NAME} Blog`,
+        description,
+        url: canonical,
+        blogPost: route.posts.map((post) => ({
+          "@type": "BlogPosting",
+          headline: post.title,
+          url: absoluteUrl(`/blog/${post.slug}`),
+          datePublished: post.date,
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Blog", item: canonical },
+        ],
+      },
+    ];
+  }
+
+  const pageHtml = applyHead(template, {
+    title,
+    description,
+    canonical,
+    ogType,
+    ogImage: route.kind === "post" ? route.post.image : undefined,
+    jsonLd,
+  });
+
+  writeRouteHtml(route.path, injectRoot(pageHtml, body));
 }
 
 for (const page of STATIC_PAGES) {
@@ -309,5 +515,5 @@ for (const page of STATIC_PAGES) {
 }
 
 console.log(
-  `Prerendered ${routes.length + 1 + STATIC_PAGES.length} HTML routes in ${DIST_DIR}`,
+  `Prerendered ${routes.length + 1 + STATIC_PAGES.length + blogRoutes.length} HTML routes in ${DIST_DIR}`,
 );

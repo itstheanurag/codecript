@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>codecript Blog</title>
+    <link>https://codecript.pages.dev/blog</link>
+    <description>Engineering notes from codecript. Learn programming languages, data structures, algorithms, and system design. Interview-ready guides for software engineers.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 05 Nov 2026 03:15:41 GMT</lastBuildDate>
+    <atom:link href="https://codecript.pages.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Servers Are a Role, Not a Box</title>
+      <link>https://codecript.pages.dev/blog/servers-and-their-types</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/servers-and-their-types</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>A field guide to web, application, database, DNS, TURN, mail, file, cache, media, game, and infrastructure servers — what each one actually does, how it fails, and how to choose one.</description>
+      <media:content url="https://codecript.pages.dev/blog/servers-and-their-types.png" medium="image" type="image/png" />
+      <category>servers</category>
+      <category>networking</category>
+      <category>infrastructure</category>
+      <category>web</category>
+      <category>dns</category>
+      <category>webrtc</category>
+      <category>devops</category>
+    </item>
+    <item>
+      <title>HTTP Caching Is a Correctness Problem</title>
+      <link>https://codecript.pages.dev/blog/http-caching-freshness-and-validation</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/http-caching-freshness-and-validation</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>Cache keys, freshness, validation, and invalidation are not performance trivia. A deep guide to Cache-Control, ETags, Vary, CDN behavior, stampedes, and the bugs that only appear when a cache is warm.</description>
+      <media:content url="https://codecript.pages.dev/blog/http-caching-is-a-correctness-problem.png" medium="image" type="image/png" />
+      <category>http</category>
+      <category>caching</category>
+      <category>performance</category>
+      <category>cdn</category>
+      <category>reliability</category>
+    </item>
+    <item>
+      <title>MVCC Is a Time Machine With a Cleanup Problem</title>
+      <link>https://codecript.pages.dev/blog/mvcc-is-a-time-machine</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/mvcc-is-a-time-machine</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>How PostgreSQL gives every transaction a consistent snapshot, why Repeatable Read still allows write skew, what Serializable actually adds, and why a long transaction is a vacuum emergency.</description>
+      <media:content url="https://codecript.pages.dev/blog/mvcc-is-a-time-machine.png" medium="image" type="image/png" />
+      <category>databases</category>
+      <category>postgres</category>
+      <category>transactions</category>
+      <category>concurrency</category>
+      <category>mvcc</category>
+    </item>
+    <item>
+      <title>Closures Are About Lifetime, Not Nesting</title>
+      <link>https://codecript.pages.dev/blog/closures-are-about-lifetime</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/closures-are-about-lifetime</guid>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>A function does not capture a snapshot of a variable — it keeps the binding alive. That distinction explains the loop bug, stale callbacks, private state, and the memory leaks that survive long after the request is gone.</description>
+      <media:content url="https://codecript.pages.dev/blog/closures-are-about-lifetime.png" medium="image" type="image/png" />
+      <category>javascript</category>
+      <category>closures</category>
+      <category>fundamentals</category>
+      <category>memory</category>
+    </item>
+    <item>
+      <title>Rate Limiting Is a Distributed Systems Problem</title>
+      <link>https://codecript.pages.dev/blog/rate-limiting-is-a-distributed-systems-problem</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/rate-limiting-is-a-distributed-systems-problem</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>Token buckets, sliding windows, and GCRA are easy to implement on one machine and hard to make correct across many. A deep guide to algorithms, Redis races, key design, 429 semantics, and failing gracefully under load.</description>
+      <media:content url="https://codecript.pages.dev/blog/rate-limiting-is-a-distributed-systems-problem.png" medium="image" type="image/png" />
+      <category>distributed-systems</category>
+      <category>backend</category>
+      <category>redis</category>
+      <category>reliability</category>
+      <category>algorithms</category>
+    </item>
+    <item>
+      <title>The Event Loop Is a Scheduler, Not a Queue</title>
+      <link>https://codecript.pages.dev/blog/the-event-loop-is-a-scheduler</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/the-event-loop-is-a-scheduler</guid>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>A deep guide to how JavaScript runs timers, promises, rendering, and I/O on one thread — in browsers and in Node.js — and why &quot;setTimeout(fn, 0)&quot; is not a promise to run immediately.</description>
+      <media:content url="https://codecript.pages.dev/blog/the-event-loop-is-a-scheduler.png" medium="image" type="image/png" />
+      <category>javascript</category>
+      <category>concurrency</category>
+      <category>nodejs</category>
+      <category>fundamentals</category>
+      <category>performance</category>
+    </item>
+    <item>
+      <title>The Index Is Not a Magic Wand</title>
+      <link>https://codecript.pages.dev/blog/the-index-is-not-a-magic-wand</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/the-index-is-not-a-magic-wand</guid>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>Adding an index can make a query slower. A deep dive into PostgreSQL storage, B-tree internals, planner costs, composite indexes, write amplification, and the operational habits that keep an index set honest.</description>
+      <media:content url="https://codecript.pages.dev/blog/the-index-is-not-a-magic-wand.png" medium="image" type="image/png" />
+      <category>databases</category>
+      <category>sql</category>
+      <category>performance</category>
+      <category>postgres</category>
+      <category>indexing</category>
+    </item>
+  </channel>
+</rss>

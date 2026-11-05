@@ -46,7 +46,10 @@ const SEO = ({
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={metaDescription} />
-      <meta name="robots" content="index, follow" />
+      <meta
+        name="robots"
+        content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      />
       <link rel="canonical" href={absoluteCanonical} />
 
       <meta property="og:site_name" content={SITE_NAME} />
@@ -55,12 +58,14 @@ const SEO = ({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:image" content={absoluteOgImage} />
+      <meta property="og:image:alt" content={title || SITE_NAME} />
       <meta property="og:url" content={absoluteCanonical} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={absoluteOgImage} />
+      <meta name="twitter:image:alt" content={title || SITE_NAME} />
       <meta name="twitter:site" content={twitterHandle} />
 
       {jsonLdBlocks.map((block, index) => (

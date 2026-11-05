@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://codecript.pages.dev/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/playground</loc>
-    <lastmod>2026-10-27</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/algo</loc>
@@ -150,47 +149,47 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/001-http-fundamentals</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/002-rest-fundamentals</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/003-graphql</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/004-soap-apis</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/005-grpc-and-trpc</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/006-real-time-polling-sse</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/007-websockets-and-scaling</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/008-webhooks-and-events</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/009-api-security-and-oauth</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/api-design/010-versioning-and-pagination</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/behavioral</loc>
@@ -214,55 +213,55 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/building</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/building/001-url-shortener</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/building/002-chat-system</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/building/003-news-feed</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/building/004-video-streaming</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/building/005-todo-cli</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/building/006-web-server</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/concurrency</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/concurrency/001-processes-vs-threads</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/concurrency/002-synchronization-and-locks</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/concurrency/003-deadlocks-and-race-conditions</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/concurrency/004-modern-concurrency-models</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/001-database-paradigms</loc>
@@ -274,83 +273,83 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/003-sql-fundamentals</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/004-sql-query-optimization</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/005-nosql-document-and-key-value</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/006-nosql-wide-column-and-graph</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/007-in-memory-and-caching</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/008-search-and-time-series</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/009-choosing-the-right-database</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/001-sql-execution-model</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/002-joins-in-depth</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/003-set-operations-and-subqueries</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/004-aggregation-and-grouping</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/005-window-functions</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/006-sql-functions-and-expressions</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/007-ctes-and-recursive-queries</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/008-dml-ddl-and-constraints</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/009-transactions-and-isolation</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/010-indexes-and-query-plans</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/011-schema-design-and-modeling</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/databases/sql/012-sql-anti-patterns-and-checklist</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/devops</loc>
@@ -450,43 +449,43 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/001-the-osi-model</loc>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/002-tcp-vs-udp</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/003-dns-and-bgp</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/004-http-vs-https</loc>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/005-web-security-owasp</loc>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/006-compilers-vs-interpreters</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/007-memory-management</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/008-cpu-scheduling</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/fundamentals/009-file-systems-and-io</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/languages</loc>
@@ -830,87 +829,87 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/001-solid-introduction</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/002-single-responsibility</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/003-open-closed</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/004-liskov-substitution</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/005-interface-segregation</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/006-dependency-inversion</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/007-design-patterns-intro</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/008-factory-pattern</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/009-singleton-pattern</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/010-strategy-pattern</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/lld/011-observer-pattern</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/001-scalability</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/002-latency-vs-throughput</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/003-cap-theorem</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/004-consistency-models</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/005-availability</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/006-fault-tolerance</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/008-cdn</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/009-load-balancing</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/014-blob-storage</loc>
@@ -950,11 +949,11 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/027-idempotency</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/028-rate-limiting</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/029-distributed-locking</loc>
@@ -994,7 +993,7 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/sys-design/044-interview-strategy</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-10-28</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/testing</loc>
@@ -1019,5 +1018,184 @@
   <url>
     <loc>https://codecript.pages.dev/testing/005-modern-test-runners</loc>
     <lastmod>2026-05-18</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog</loc>
+    <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/servers-and-their-types</loc>
+    <lastmod>2026-11-05</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/servers-and-their-types.png</image:loc>
+      <image:title>Servers Are a Role, Not a Box</image:title>
+      <image:caption>A field guide to web, application, database, DNS, TURN, mail, file, cache, media, game, and infrastructure servers — what each one actually does, how it fails, and how to choose one.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/http-caching-freshness-and-validation</loc>
+    <lastmod>2026-11-04</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/http-caching-is-a-correctness-problem.png</image:loc>
+      <image:title>HTTP Caching Is a Correctness Problem</image:title>
+      <image:caption>Cache keys, freshness, validation, and invalidation are not performance trivia. A deep guide to Cache-Control, ETags, Vary, CDN behavior, stampedes, and the bugs that only appear when a cache is warm.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/mvcc-is-a-time-machine</loc>
+    <lastmod>2026-11-03</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/mvcc-is-a-time-machine.png</image:loc>
+      <image:title>MVCC Is a Time Machine With a Cleanup Problem</image:title>
+      <image:caption>How PostgreSQL gives every transaction a consistent snapshot, why Repeatable Read still allows write skew, what Serializable actually adds, and why a long transaction is a vacuum emergency.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/closures-are-about-lifetime</loc>
+    <lastmod>2026-11-02</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/closures-are-about-lifetime.png</image:loc>
+      <image:title>Closures Are About Lifetime, Not Nesting</image:title>
+      <image:caption>A function does not capture a snapshot of a variable — it keeps the binding alive. That distinction explains the loop bug, stale callbacks, private state, and the memory leaks that survive long after the request is gone.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/rate-limiting-is-a-distributed-systems-problem</loc>
+    <lastmod>2026-11-01</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/rate-limiting-is-a-distributed-systems-problem.png</image:loc>
+      <image:title>Rate Limiting Is a Distributed Systems Problem</image:title>
+      <image:caption>Token buckets, sliding windows, and GCRA are easy to implement on one machine and hard to make correct across many. A deep guide to algorithms, Redis races, key design, 429 semantics, and failing gracefully under load.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/the-event-loop-is-a-scheduler</loc>
+    <lastmod>2026-10-30</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/the-event-loop-is-a-scheduler.png</image:loc>
+      <image:title>The Event Loop Is a Scheduler, Not a Queue</image:title>
+      <image:caption>A deep guide to how JavaScript runs timers, promises, rendering, and I/O on one thread — in browsers and in Node.js — and why &quot;setTimeout(fn, 0)&quot; is not a promise to run immediately.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/the-index-is-not-a-magic-wand</loc>
+    <lastmod>2026-10-24</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/the-index-is-not-a-magic-wand.png</image:loc>
+      <image:title>The Index Is Not a Magic Wand</image:title>
+      <image:caption>Adding an index can make a query slower. A deep dive into PostgreSQL storage, B-tree internals, planner costs, composite indexes, write amplification, and the operational habits that keep an index set honest.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/performance</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/concurrency</loc>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/databases</loc>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/fundamentals</loc>
+    <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/javascript</loc>
+    <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/postgres</loc>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/reliability</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/algorithms</loc>
+    <lastmod>2026-11-01</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/backend</loc>
+    <lastmod>2026-11-01</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/caching</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/cdn</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/closures</loc>
+    <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/devops</loc>
+    <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/distributed-systems</loc>
+    <lastmod>2026-11-01</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/dns</loc>
+    <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/http</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/indexing</loc>
+    <lastmod>2026-10-24</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/infrastructure</loc>
+    <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/memory</loc>
+    <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/mvcc</loc>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/networking</loc>
+    <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/nodejs</loc>
+    <lastmod>2026-10-30</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/redis</loc>
+    <lastmod>2026-11-01</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/servers</loc>
+    <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/sql</loc>
+    <lastmod>2026-10-24</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/transactions</loc>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/web</loc>
+    <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/webrtc</loc>
+    <lastmod>2026-11-05</lastmod>
   </url>
 </urlset>
