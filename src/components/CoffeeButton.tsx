@@ -6,27 +6,37 @@ const CoffeeButton = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
     };
-    if (isOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    const previousOverflow = document.body.style.overflow;
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
+
+  // The floating trigger is desktop-only so it cannot cover pagination or the
+  // mobile sidebar toggle. Smaller screens open the same dialog from the
+  // navigation instead.
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener("codecript:open-support", open);
+    return () => window.removeEventListener("codecript:open-support", open);
+  }, []);
 
   return (
     <>
       {/* Floating Coffee Trigger */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-5 right-5 z-40 group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-paper-50/95 backdrop-blur-sm border border-paper-300 text-ink shadow-md hover:border-accent hover:shadow-lg active:scale-95 transition-all duration-200 cursor-pointer font-sans"
+        className="fixed bottom-5 right-5 z-40 group hidden items-center gap-2 px-3.5 py-2.5 rounded-full bg-paper-50/95 backdrop-blur-sm border border-paper-300 text-ink shadow-md hover:border-accent hover:shadow-lg active:scale-95 transition-all duration-200 cursor-pointer font-sans lg:flex"
         aria-label="Support CodeCript - Buy me a coffee"
         title="Support CodeCript"
       >

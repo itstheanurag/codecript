@@ -28,7 +28,7 @@ const Sidebar = ({ basePath, items, groups, onItemClick }: SidebarProps) => {
       : groups;
 
   return (
-    <aside className="w-64 h-full shrink-0 border-r border-paper-300 overflow-y-auto bg-paper-100">
+    <aside className="w-64 h-full shrink-0 border-r border-paper-300 overflow-y-auto bg-paper-100 [scrollbar-gutter:stable]">
       <div className="p-5">
         <div className="text-[10px] font-bold uppercase tracking-widest text-ink-muted px-2 mb-3 font-sans">
           Curriculum Index

@@ -24,8 +24,33 @@ export const DocLayout = () => {
   const currentItem = section ? resolveDocItem(section, slug) : null;
 
   useEffect(() => {
-    mainRef.current?.scrollTo(0, 0);
-  }, [location.pathname]);
+    const root = mainRef.current;
+    if (!root) return;
+
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (!hash) {
+      root.scrollTo(0, 0);
+      return;
+    }
+
+    // The main column owns the scroll position, so anchor links need an
+    // explicit scroll after the new document has rendered.
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(hash);
+      if (!target) {
+        root.scrollTo(0, 0);
+        return;
+      }
+      const top =
+        target.getBoundingClientRect().top -
+        root.getBoundingClientRect().top +
+        root.scrollTop -
+        20;
+      root.scrollTo({ top, behavior: "auto" });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="min-h-screen h-dvh flex flex-col overflow-hidden bg-paper-100 text-ink">
@@ -78,7 +103,7 @@ export const DocLayout = () => {
 
           <main
             ref={mainRef}
-            className="flex-1 min-w-0 overflow-y-auto w-full bg-paper-100"
+            className="flex-1 min-w-0 overflow-y-auto w-full bg-paper-100 [scrollbar-gutter:stable]"
           >
             <div className="px-6 sm:px-8 md:px-10 lg:px-12 py-6 max-w-4xl mx-auto overflow-x-hidden">
               <Breadcrumbs />
@@ -91,7 +116,7 @@ export const DocLayout = () => {
           </main>
 
           {currentItem && (
-            <aside className="w-64 2xl:w-72 shrink-0 border-l border-paper-300 overflow-y-auto hidden xl:block bg-paper-100">
+            <aside className="w-64 2xl:w-72 shrink-0 border-l border-paper-300 overflow-y-auto hidden xl:block bg-paper-100 [scrollbar-gutter:stable]">
               <TableOfContents
                 content={currentItem.content}
                 scrollContainerRef={mainRef}

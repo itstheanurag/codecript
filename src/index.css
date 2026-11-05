@@ -32,6 +32,23 @@
         monospace;
 }
 
+html,
+body,
+#root {
+    height: 100%;
+}
+
+/*
+ * The app shell owns scrolling (main / sidebars use overflow-y-auto). If the
+ * document itself is allowed to scroll, a route change can briefly grow the
+ * body, show a window scrollbar for one or two frames, and shift the centered
+ * layout sideways. Lock the document so that flicker cannot happen.
+ */
+html,
+body {
+    overflow: hidden;
+}
+
 body {
     background-color: var(--color-paper-100);
     color: var(--color-ink);

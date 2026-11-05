@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import type Fuse from "fuse.js";
 import type { FuseResult } from "fuse.js";
 import { getDocSections, type DocItem } from "../lib/content";
+import { getBlogPosts } from "../lib/blog";
 
 interface SearchEntry {
   sectionTitle: string;
@@ -44,6 +45,22 @@ const SearchOverlay = ({
           sectionPath: path,
           doc,
         });
+      });
+    });
+
+    getBlogPosts().forEach((post) => {
+      docs.push({
+        sectionTitle: "Blog",
+        sectionPath: "/blog",
+        doc: {
+          slug: post.slug,
+          meta: {
+            title: post.title,
+            order: 0,
+            description: post.description,
+          },
+          content: "",
+        },
       });
     });
 
@@ -96,14 +113,14 @@ const SearchOverlay = ({
   );
 
   useEffect(() => {
-    if (isOpen) {
-      inputRef.current?.focus();
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    inputRef.current?.focus();
+    document.body.style.overflow = "hidden";
+
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 

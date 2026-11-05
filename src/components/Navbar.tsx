@@ -7,13 +7,26 @@ import {
   X,
   BookOpen,
   Terminal,
+  Coffee,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { getDocSections } from "../lib/content";
 import SearchOverlay from "./SearchOverlay";
 import { Search } from "lucide-react";
 
-const navGroups = [
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface NavGroup {
+  label: string;
+  href?: string;
+  isDynamic?: boolean;
+  children?: NavItem[];
+}
+
+const navGroups: NavGroup[] = [
   {
     label: "Languages",
     href: "/languages",
@@ -45,6 +58,10 @@ const navGroups = [
       { label: "DevOps", href: "/devops" },
       { label: "Behavioral", href: "/behavioral" },
     ],
+  },
+  {
+    label: "Blog",
+    href: "/blog",
   },
 ];
 
@@ -87,9 +104,15 @@ const Navbar = React.memo(() => {
     setOpenMobileGroups((prev) => ({ ...prev, [label]: !prev[label] }));
   };
 
+  const openSupport = () => {
+    setIsMenuOpen(false);
+    setOpenMobileGroups({});
+    window.dispatchEvent(new Event("codecript:open-support"));
+  };
+
   return (
     <nav className="sticky top-0 z-50 bg-paper-100/90 backdrop-blur-md border-b border-paper-300 shadow-xs">
-      <div className="flex items-center justify-between px-6 py-2.5 max-w-7xl mx-auto">
+      <div className="flex items-center justify-between px-6 py-2.5 max-w-[96rem] mx-auto">
         <div className="flex items-center gap-8">
           <Link
             to="/"
@@ -131,21 +154,33 @@ const Navbar = React.memo(() => {
                     if (hasChildren) setActiveHoverMenu(null);
                   }}
                 >
-                  <div
-                    className={`inline-flex items-center gap-1 cursor-pointer py-1 hover:text-ink transition-colors duration-200 ${
-                      isGroupActive
-                        ? "text-ink font-bold border-b-2 border-accent"
-                        : ""
-                    }`}
-                  >
-                    <span>{group.label}</span>
-                    {hasChildren &&
-                      (isDropdownOpen ? (
+                  {hasChildren ? (
+                    <div
+                      className={`inline-flex items-center gap-1 cursor-pointer py-1 hover:text-ink transition-colors duration-200 ${
+                        isGroupActive
+                          ? "text-ink font-bold border-b-2 border-accent"
+                          : ""
+                      }`}
+                    >
+                      <span>{group.label}</span>
+                      {isDropdownOpen ? (
                         <ChevronUp size={13} aria-hidden="true" />
                       ) : (
                         <ChevronDown size={13} aria-hidden="true" />
-                      ))}
-                  </div>
+                      )}
+                    </div>
+                  ) : group.href ? (
+                    <Link
+                      to={group.href}
+                      className={`inline-flex items-center gap-1 py-1 hover:text-ink transition-colors duration-200 ${
+                        isGroupActive
+                          ? "text-ink font-bold border-b-2 border-accent"
+                          : ""
+                      }`}
+                    >
+                      {group.label}
+                    </Link>
+                  ) : null}
 
                   {hasChildren && isDropdownOpen && (
                     <div className="absolute left-0 top-full pt-2">
@@ -177,39 +212,43 @@ const Navbar = React.memo(() => {
               );
             })}
 
-            <li>
-              <Link
-                to="/playground"
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[13px] font-semibold transition-colors ${
-                  location.pathname.startsWith("/playground")
-                    ? "border-accent bg-paper-200 text-ink"
-                    : "border-paper-300 text-ink-secondary hover:border-accent hover:text-ink"
-                }`}
-              >
-                <Terminal size={13} />
-                <span className="hidden lg:inline">SQL </span>Playground
-              </Link>
-            </li>
           </ul>
         </div>
 
         <div className="flex items-center gap-2.5 sm:gap-3">
+          <Link
+            to="/playground"
+            className={`hidden items-center gap-1.5 rounded-md border px-2.5 py-1 text-[13px] font-semibold transition-colors md:inline-flex ${
+              location.pathname.startsWith("/playground")
+                ? "border-accent bg-paper-200 text-ink"
+                : "border-paper-300 text-ink-secondary hover:border-accent hover:text-ink"
+            }`}
+          >
+            <Terminal size={13} />
+            Playground
+          </Link>
+
           <button
             onClick={() => setIsSearchOpen(true)}
             className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-paper-200 border border-paper-300 text-ink-secondary hover:text-ink hover:bg-paper-300 transition-all font-semibold text-xs group cursor-pointer"
             aria-label="Search curriculum"
           >
             <Search size={15} />
-            <span className="hidden lg:inline font-sans font-medium">
-              Search reading guides...
-            </span>
-            <span className="lg:hidden inline font-sans font-semibold">
-              Search
-            </span>
+            <span className="font-sans font-medium">Search</span>
             <div className="hidden sm:flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-paper-300 text-[10px] font-bold text-ink-secondary">
               <span>⌘</span>
               <span>K</span>
             </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={openSupport}
+            className="hidden cursor-pointer items-center justify-center rounded-lg border border-paper-300 p-2 text-ink-secondary transition-colors hover:border-accent hover:text-accent md:flex lg:hidden"
+            aria-label="Support CodeCript"
+            title="Support CodeCript"
+          >
+            <Coffee size={15} />
           </button>
 
           <a
@@ -252,46 +291,64 @@ const Navbar = React.memo(() => {
                   location.pathname.startsWith(child.href),
                 );
               const isOpen = openMobileGroups[group.label];
+              const hasChildren = !!children?.length;
 
               return (
                 <li key={group.label} className="flex flex-col">
-                  <button
-                    type="button"
-                    className={`inline-flex items-center justify-between py-2 text-left hover:text-ink transition-colors ${
-                      isGroupActive ? "text-ink font-bold" : ""
-                    }`}
-                    onClick={() => toggleMobileGroup(group.label)}
-                  >
-                    <span>{group.label}</span>
-                    {isOpen ? (
-                      <ChevronUp size={16} />
-                    ) : (
-                      <ChevronDown size={16} />
-                    )}
-                  </button>
+                  {hasChildren ? (
+                    <>
+                      <button
+                        type="button"
+                        className={`inline-flex items-center justify-between py-2 text-left hover:text-ink transition-colors ${
+                          isGroupActive ? "text-ink font-bold" : ""
+                        }`}
+                        onClick={() => toggleMobileGroup(group.label)}
+                      >
+                        <span>{group.label}</span>
+                        {isOpen ? (
+                          <ChevronUp size={16} />
+                        ) : (
+                          <ChevronDown size={16} />
+                        )}
+                      </button>
 
-                  {isOpen && (
-                    <ul className="mt-1 ml-2 pl-3 border-l border-paper-300 flex flex-col gap-1">
-                      {children?.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            to={child.href}
-                            className={`block rounded-md px-2 py-1.5 text-sm transition-colors ${
-                              location.pathname.startsWith(child.href)
-                                ? "text-ink bg-paper-200 font-bold"
-                                : "text-ink-secondary hover:text-ink hover:bg-paper-100"
-                            }`}
-                            onClick={() => {
-                              setIsMenuOpen(false);
-                              setOpenMobileGroups({});
-                            }}
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                      {isOpen && (
+                        <ul className="mt-1 ml-2 pl-3 border-l border-paper-300 flex flex-col gap-1">
+                          {children?.map((child) => (
+                            <li key={child.href}>
+                              <Link
+                                to={child.href}
+                                className={`block rounded-md px-2 py-1.5 text-sm transition-colors ${
+                                  location.pathname.startsWith(child.href)
+                                    ? "text-ink bg-paper-200 font-bold"
+                                    : "text-ink-secondary hover:text-ink hover:bg-paper-100"
+                                }`}
+                                onClick={() => {
+                                  setIsMenuOpen(false);
+                                  setOpenMobileGroups({});
+                                }}
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  ) : group.href ? (
+                    <Link
+                      to={group.href}
+                      className={`inline-flex items-center justify-between py-2 text-left hover:text-ink transition-colors ${
+                        isGroupActive ? "text-ink font-bold" : ""
+                      }`}
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        setOpenMobileGroups({});
+                      }}
+                    >
+                      {group.label}
+                    </Link>
+                  ) : null}
                 </li>
               );
             })}
@@ -310,8 +367,19 @@ const Navbar = React.memo(() => {
                 }}
               >
                 <Terminal size={15} />
-                SQL Playground
+                Playground
               </Link>
+            </li>
+
+            <li className="pt-1">
+              <button
+                type="button"
+                onClick={openSupport}
+                className="inline-flex w-full cursor-pointer items-center gap-2 rounded-md border border-paper-300 px-3 py-2 text-sm font-semibold text-ink-secondary transition-colors hover:border-accent hover:text-ink"
+              >
+                <Coffee size={15} />
+                Support CodeCript
+              </button>
             </li>
           </ul>
         </div>
