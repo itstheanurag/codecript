@@ -266,6 +266,18 @@ export const INTERNAL_LINKS = [
     terms: ["TURN server", "TURN relay", "TURN", "STUN", "ICE"],
     href: "/blog/servers-and-their-types",
   },
+  {
+    terms: [
+      "retry storm",
+      "retry budget",
+      "thundering herd",
+      "circuit breaker",
+      "backpressure",
+      "full jitter",
+      "exponential backoff",
+    ],
+    href: "/blog/the-retry-is-the-outage",
+  },
 ];
 
 const MAX_LINKS = 8;

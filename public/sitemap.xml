@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://codecript.pages.dev/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/playground</loc>
@@ -1021,7 +1021,25 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/rest-is-a-constraint-system</loc>
+    <lastmod>2026-11-13</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/rest-is-a-constraint-system.png</image:loc>
+      <image:title>REST Is a Constraint System, Not a URL Convention</image:title>
+      <image:caption>REST is an architectural style built from constraints, not URL conventions. A tour of resources, representations, statelessness, caching, hypermedia, and HTTP.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/the-retry-is-the-outage</loc>
+    <lastmod>2026-11-08</lastmod>
+    <image:image>
+      <image:loc>https://codecript.pages.dev/blog/the-retry-is-the-outage.png</image:loc>
+      <image:title>The Retry Is the Outage</image:title>
+      <image:caption>A timeout is a budget, not a guess. How retries amplify load, why jitter and retry budgets matter, and how deadlines and backpressure prevent outages.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog/servers-and-their-types</loc>
@@ -1088,7 +1106,15 @@
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog/tag/performance</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/reliability</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/backend</loc>
+    <lastmod>2026-11-08</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog/tag/concurrency</loc>
@@ -1099,8 +1125,16 @@
     <lastmod>2026-11-03</lastmod>
   </url>
   <url>
+    <loc>https://codecript.pages.dev/blog/tag/distributed-systems</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
     <loc>https://codecript.pages.dev/blog/tag/fundamentals</loc>
     <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/http</loc>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog/tag/javascript</loc>
@@ -1111,16 +1145,20 @@
     <lastmod>2026-11-03</lastmod>
   </url>
   <url>
-    <loc>https://codecript.pages.dev/blog/tag/reliability</loc>
-    <lastmod>2026-11-04</lastmod>
+    <loc>https://codecript.pages.dev/blog/tag/web</loc>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog/tag/algorithms</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
-    <loc>https://codecript.pages.dev/blog/tag/backend</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://codecript.pages.dev/blog/tag/api-design</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/architecture</loc>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog/tag/caching</loc>
@@ -1139,16 +1177,8 @@
     <lastmod>2026-11-05</lastmod>
   </url>
   <url>
-    <loc>https://codecript.pages.dev/blog/tag/distributed-systems</loc>
-    <lastmod>2026-11-01</lastmod>
-  </url>
-  <url>
     <loc>https://codecript.pages.dev/blog/tag/dns</loc>
     <lastmod>2026-11-05</lastmod>
-  </url>
-  <url>
-    <loc>https://codecript.pages.dev/blog/tag/http</loc>
-    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog/tag/indexing</loc>
@@ -1179,6 +1209,14 @@
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
+    <loc>https://codecript.pages.dev/blog/tag/resilience</loc>
+    <lastmod>2026-11-08</lastmod>
+  </url>
+  <url>
+    <loc>https://codecript.pages.dev/blog/tag/rest</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
     <loc>https://codecript.pages.dev/blog/tag/servers</loc>
     <lastmod>2026-11-05</lastmod>
   </url>
@@ -1189,10 +1227,6 @@
   <url>
     <loc>https://codecript.pages.dev/blog/tag/transactions</loc>
     <lastmod>2026-11-03</lastmod>
-  </url>
-  <url>
-    <loc>https://codecript.pages.dev/blog/tag/web</loc>
-    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://codecript.pages.dev/blog/tag/webrtc</loc>

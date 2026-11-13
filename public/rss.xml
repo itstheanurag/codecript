@@ -5,8 +5,36 @@
     <link>https://codecript.pages.dev/blog</link>
     <description>Engineering notes from codecript. Learn programming languages, data structures, algorithms, and system design. Interview-ready guides for software engineers.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 05 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 13 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://codecript.pages.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>REST Is a Constraint System, Not a URL Convention</title>
+      <link>https://codecript.pages.dev/blog/rest-is-a-constraint-system</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/rest-is-a-constraint-system</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>REST is an architectural style built from constraints, not URL conventions. A tour of resources, representations, statelessness, caching, hypermedia, and HTTP.</description>
+      <media:content url="https://codecript.pages.dev/blog/rest-is-a-constraint-system.png" medium="image" type="image/png" />
+      <category>rest</category>
+      <category>api-design</category>
+      <category>http</category>
+      <category>architecture</category>
+      <category>web</category>
+    </item>
+    <item>
+      <title>The Retry Is the Outage</title>
+      <link>https://codecript.pages.dev/blog/the-retry-is-the-outage</link>
+      <guid isPermaLink="true">https://codecript.pages.dev/blog/the-retry-is-the-outage</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Gaurav</dc:creator>
+      <description>A timeout is a budget, not a guess. How retries amplify load, why jitter and retry budgets matter, and how deadlines and backpressure prevent outages.</description>
+      <media:content url="https://codecript.pages.dev/blog/the-retry-is-the-outage.png" medium="image" type="image/png" />
+      <category>distributed-systems</category>
+      <category>reliability</category>
+      <category>backend</category>
+      <category>resilience</category>
+      <category>performance</category>
+    </item>
     <item>
       <title>Servers Are a Role, Not a Box</title>
       <link>https://codecript.pages.dev/blog/servers-and-their-types</link>
