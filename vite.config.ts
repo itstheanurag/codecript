@@ -22,14 +22,18 @@ export default defineConfig({
     exclude: ["@electric-sql/pglite"],
   },
   build: {
-    // The content store bundles every markdown page for the sidebar and search
-    // (~390 kB gzip). It is a single cacheable chunk by design; WASM is an
-    // asset and loaded on demand, not part of this budget.
+    // Split each content section into its own cacheable chunk so no single
+    // content bundle exceeds the chunk size budget. WASM is an asset loaded
+    // on demand, not part of this budget.
     chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("/content/") || id.includes("src/lib/content.ts")) {
+          const contentMatch = id.match(/\/content\/([^/]+)\//);
+          if (contentMatch) {
+            return `content-${contentMatch[1]}`;
+          }
+          if (id.includes("src/lib/content.ts")) {
             return "content-store";
           }
           if (id.includes("node_modules")) {
